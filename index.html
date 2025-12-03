@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATS Resume Checker | Optimize Your Resume for ATS</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Animated Background Elements -->
+    <div class="bg-shapes">
+        <div class="shape circle c1"></div>
+        <div class="shape circle c2"></div>
+        <div class="shape square s1"></div>
+        <div class="shape square s2"></div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor">
+        <div class="cursor-dot"></div>
+        <div class="cursor-trail"></div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-file-alt"></i>
+                <span>ATS Resume Checker</span>
+            </div>
+            <nav class="nav-links">
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#how-it-works" class="nav-link">How It Works</a>
+                <a href="#contact" class="btn btn-outline">Contact</a>
+            </nav>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="title">Optimize Your Resume for <span class="highlight">ATS</span></h1>
+                <p class="subtitle">Get your resume ATS-ready with our advanced analysis tool. Improve your chances of landing interviews with instant feedback and personalized suggestions.</p>
+                
+                <div class="upload-container">
+                    <div class="upload-area" id="dropZone">
+                        <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                        <h3>Upload Your Resume</h3>
+                        <p>Drag & drop your resume here or click to browse</p>
+                        <input type="file" id="resumeUpload" accept=".pdf,.doc,.docx,.txt" style="display: none;">
+                        <button class="btn btn-primary" id="browseBtn">
+                            <i class="fas fa-folder-open"></i> Select File
+                        </button>
+                        <p class="file-types">Supported formats: PDF, DOC, DOCX, TXT</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features" id="features">
+        <h2 class="section-title">Why Choose Our ATS Checker</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>Keyword Analysis</h3>
+                    <p>Identify missing keywords from job descriptions to improve your resume's ATS compatibility.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Score Breakdown</h3>
+                    <p>Get a detailed ATS score with insights on how to improve each section of your resume.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>Smart Suggestions</h3>
+                    <p>Receive personalized recommendations to enhance your resume's effectiveness.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section class="how-it-works" id="how-it-works">
+        <h2 align="center">How It Works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Upload Your Resume</h3>
+                    <p>Upload your resume in PDF, DOC, or DOCX format.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Automatic Analysis</h3>
+                    <p>Our system analyzes your resume against ATS standards.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Get Results</h3>
+                    <p>Receive instant feedback and improvement suggestions.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section (Initially Hidden) -->
+        <section class="results-section" id="results" style="display: none;">
+            <div class="back-button" id="backToUpload">
+                <i class="fas fa-arrow-left"></i> Back to Upload
+            </div>
+            
+            <div class="results-header">
+                <h2>Your Resume Analysis</h2>
+                <div class="score-display">
+                    <div class="score-circle">
+                        <span id="atsScore">0</span>
+                        <small>ATS Score</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="results-grid">
+                <div class="result-card">
+                    <h3><i class="fas fa-check-circle"></i> Keywords Found</h3>
+                    <div class="keywords-container" id="keywordsFound">
+                        <!-- Keywords will be added here by JavaScript -->
+                    </div>
+                </div>
+
+                <div class="result-card">
+                    <h3><i class="fas fa-search-minus"></i> Missing Keywords</h3>
+                    <div class="keywords-container" id="missingKeywords">
+                        <!-- Missing keywords will be added here by JavaScript -->
+                    </div>
+                </div>
+
+                <div class="result-card full-width">
+                    <h3><i class="fas fa-lightbulb"></i> Improvement Suggestions</h3>
+                    <div class="suggestions" id="suggestions">
+                        <!-- Suggestions will be added here by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-secondary" id="downloadReport">
+                    <i class="fas fa-download"></i> Download Full Report
+                </button>
+                <button class="btn btn-primary" id="tryAnother">
+                    <i class="fas fa-redo"></i> Check Another Resume
+                </button>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact" id="contact">
+        <h2 align="center">Have Questions?</h2>
+            <p>Contact our support team for any inquiries or assistance.</p>
+            <a href="mailto:contact@atschecker.com" class="btn btn-outline">
+                <i class="fas fa-envelope"></i> Contact Us
+            </a>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-file-alt"></i>
+                    <span>ATS Resume Checker</span>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">About Us</a>
+                </div>
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/in/putta-anuradha" target="_blank" rel="noopener noreferrer" title="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="https://puttaanuradha87.github.io/Anuradha/" target="_blank" rel="noopener noreferrer" title="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 ATS Resume Checker. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+        <p>Analyzing your resume...</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
